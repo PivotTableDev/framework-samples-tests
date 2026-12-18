@@ -64,17 +64,16 @@ testTable.describe('Pivot Table', () => {
         await expect(pivotTable.getCell(2, 3)).toHaveText('AR');
         await expect(pivotTable.getCell(2, 4)).toHaveText('AZ');
 
-        // Data rows
-        await expect(pivotTable.getCell(3, 0)).toHaveText('1910');
-        await expect(pivotTable.getCell(3, 1)).toHaveText('115');
-        await expect(pivotTable.getCell(3, 2)).toHaveText('19,694');
-        await expect(pivotTable.getCell(4, 0)).toHaveText('1911');
-        await expect(pivotTable.getCell(4, 1)).toHaveText('84');
-        await expect(pivotTable.getCell(4, 2)).toHaveText('18,242');
-
         // Year rows
         await expect(pivotTable.getCell(3, 0)).toHaveText('1910');
         await expect(pivotTable.getCell(4, 0)).toHaveText('1911');
+        await expect(pivotTable.getCell(6, 0)).toHaveText('1913');
+
+        // Data cells (the demo.pivottable.dev StateNames dataset is sparse: most cells are empty)
+        await expect(pivotTable.getCell(3, 1)).toHaveText('14');
+        await expect(pivotTable.getCell(3, 2)).toHaveText('');
+        await expect(pivotTable.getCell(6, 1)).toHaveText('');
+        await expect(pivotTable.getCell(6, 2)).toHaveText('41');
     });
 });
 
