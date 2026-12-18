@@ -5,7 +5,7 @@ testTable.describe('Page Content', () => {
     testTable('shows title, description, and navigation steps', async ({ page }) => {
         await expect(page.locator('h1.page-title')).toHaveText('PivotTableDev');
         await expect(page.locator('.text-wrap p')).toHaveCount(2);
-        await expect(page.locator('.text-wrap p').first()).toContainText('150MB dataset with 5.6M records');
+        await expect(page.locator('.text-wrap p').first()).toContainText('ProductSales dataset with 999 records');
         await expect(page.locator('.text-wrap p').nth(1)).toContainText('Check out how to add PivotTableDev to your project:');
 
         const steps = page.locator('ol.steps-list li');
@@ -49,31 +49,34 @@ testTable.describe('Toolbar', () => {
 });
 
 testTable.describe('Pivot Table', () => {
-    testTable('shows correct headers and data across US states', async ({ pivotTable }) => {
+    testTable('shows correct headers and data across countries', async ({ pivotTable }) => {
         await pivotTable.waitForDataLoadedAndRendered();
 
-        // Column structure headers
-        await expect(pivotTable.getCell(0, 0)).toHaveText('Year');
-        await expect(pivotTable.getCell(1, 0)).toHaveText('Gender');
-        await expect(pivotTable.getCell(1, 1)).toHaveText('US State');
-        await expect(pivotTable.getCell(2, 0)).toHaveText('Name');
+        // Row and column structure headers
+        await expect(pivotTable.getCell(0, 0)).toHaveText('Category');
+        await expect(pivotTable.getCell(0, 1)).toHaveText('Country');
+        await expect(pivotTable.getCell(1, 0)).toHaveText('Color');
 
-        // State columns
-        await expect(pivotTable.getCell(2, 1)).toHaveText('AK');
-        await expect(pivotTable.getCell(2, 2)).toHaveText('AL');
-        await expect(pivotTable.getCell(2, 3)).toHaveText('AR');
-        await expect(pivotTable.getCell(2, 4)).toHaveText('AZ');
+        // Country columns
+        await expect(pivotTable.getCell(1, 1)).toHaveText('Australia');
+        await expect(pivotTable.getCell(1, 2)).toHaveText('Canada');
+        await expect(pivotTable.getCell(1, 3)).toHaveText('France');
+        await expect(pivotTable.getCell(1, 4)).toHaveText('Germany');
 
-        // Year rows
-        await expect(pivotTable.getCell(3, 0)).toHaveText('1910');
-        await expect(pivotTable.getCell(4, 0)).toHaveText('1911');
-        await expect(pivotTable.getCell(6, 0)).toHaveText('1913');
+        // Category rows
+        await expect(pivotTable.getCell(2, 0)).toHaveText('Accessories');
+        await expect(pivotTable.getCell(3, 0)).toHaveText('Bikes');
+        await expect(pivotTable.getCell(4, 0)).toHaveText('Cars');
+        await expect(pivotTable.getCell(5, 0)).toHaveText('Clothing');
+        await expect(pivotTable.getCell(6, 0)).toHaveText('Components');
+        await expect(pivotTable.getCell(7, 0)).toHaveText('Grand total');
 
-        // Data cells (the demo.pivottable.dev StateNames dataset is sparse: most cells are empty)
-        await expect(pivotTable.getCell(3, 1)).toHaveText('14');
-        await expect(pivotTable.getCell(3, 2)).toHaveText('');
-        await expect(pivotTable.getCell(6, 1)).toHaveText('');
-        await expect(pivotTable.getCell(6, 2)).toHaveText('41');
+        // Sum of Price
+        await expect(pivotTable.getCell(2, 1)).toHaveText('3,452');
+        await expect(pivotTable.getCell(3, 2)).toHaveText('46,193');
+        await expect(pivotTable.getCell(4, 3)).toHaveText('987,387');
+        await expect(pivotTable.getCell(6, 4)).toHaveText('42,892');
+        await expect(pivotTable.getCell(7, 1)).toHaveText('1,372,281');
     });
 });
 
@@ -82,16 +85,16 @@ testTable.describe('Flat Table', () => {
         await switchToFlatTable();
         await flatTable.waitForDataLoadedAndRendered();
 
-        await expect(flatTable.getCell(0, 0)).toHaveText('Name');
-        await expect(flatTable.getCell(0, 1)).toHaveText('Year');
-        await expect(flatTable.getCell(0, 2)).toHaveText('Gender');
-        await expect(flatTable.getCell(0, 3)).toHaveText('US State');
-        await expect(flatTable.getCell(0, 4)).toHaveText('Name Occurrences');
+        await expect(flatTable.getCell(0, 0)).toHaveText('Category');
+        await expect(flatTable.getCell(0, 1)).toHaveText('Size');
+        await expect(flatTable.getCell(0, 2)).toHaveText('Color');
+        await expect(flatTable.getCell(0, 3)).toHaveText('Destination');
+        await expect(flatTable.getCell(0, 4)).toHaveText('Business Type');
 
-        await expect(flatTable.getCell(1, 0)).toHaveText('Mary');
-        await expect(flatTable.getCell(1, 1)).toHaveText('1910');
-        await expect(flatTable.getCell(1, 2)).toHaveText('F');
-        await expect(flatTable.getCell(1, 3)).toHaveText('AK');
-        await expect(flatTable.getCell(1, 4)).toHaveText('14');
+        await expect(flatTable.getCell(1, 0)).toHaveText('Accessories');
+        await expect(flatTable.getCell(1, 1)).toHaveText('262 oz');
+        await expect(flatTable.getCell(1, 2)).toHaveText('red');
+        await expect(flatTable.getCell(1, 3)).toHaveText('Australia');
+        await expect(flatTable.getCell(1, 4)).toHaveText('Specialty Bike Shop');
     });
 });
